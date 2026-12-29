@@ -1,4 +1,4 @@
-/* Financial management — Shared Component Styles */
+/* Financial management — Shared Component & Mobile App Layout Styles */
 .material-symbols-outlined {
   display: inline-block;
   width: 1em;
@@ -13,6 +13,148 @@
 
 [hidden] {
   display: none !important;
+}
+
+/* Lebar penuh seperti aplikasi mobile pada layar HP/Tablet, nyaman di Desktop */
+body > .max-w-md {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+@media (min-width: 768px) {
+  body > .max-w-md {
+    max-width: 680px !important;
+  }
+}
+
+body.dh-has-bottom-nav {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Pintasan Halaman Bawah (Full-width Mobile Bottom Navigation) */
+.dh-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid #E5E7EB;
+  padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.dh-bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #6B7280;
+  text-decoration: none;
+  transition: color 120ms ease, background-color 120ms ease, transform 120ms ease;
+}
+
+.dh-bottom-nav__item .material-symbols-outlined {
+  font-size: 22px;
+}
+
+.dh-bottom-nav__item.is-active {
+  color: #0B6B46;
+  font-weight: 600;
+  background: #E8F5EF;
+}
+
+.dh-bottom-nav__item.is-primary {
+  color: #0B6B46;
+  font-weight: 600;
+}
+
+.dh-bottom-nav__item.is-primary .material-symbols-outlined {
+  font-size: 28px;
+}
+
+/* Banner Install PWA */
+.dh-install-banner {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #064E3B;
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px rgba(6, 78, 59, 0.28);
+  font-family: 'Inter', sans-serif;
+}
+
+.dh-install-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dh-install-info .material-symbols-outlined {
+  font-size: 24px;
+  flex-shrink: 0;
+  color: #A7F3D0;
+}
+
+.dh-install-info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dh-install-info p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #D1FAE5;
+  line-height: 1.35;
+}
+
+.dh-install-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dh-install-btn {
+  background: #FFFFFF;
+  color: #064E3B;
+  border: none;
+  border-radius: 9999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dh-install-close {
+  background: transparent;
+  color: #D1FAE5;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 4px 6px;
 }
 
 /* Toast Notification Component */
