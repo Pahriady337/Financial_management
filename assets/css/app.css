@@ -1,4 +1,12 @@
 /* Financial management — Shared Component & Mobile App Layout Styles */
+html {
+  font-size: 14px;
+}
+
+body {
+  font-size: 13px;
+}
+
 .material-symbols-outlined {
   display: inline-block;
   width: 1em;
@@ -56,10 +64,10 @@ body.dh-has-bottom-nav {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  padding: 6px 4px;
-  border-radius: 12px;
+  padding: 5px 4px;
+  border-radius: 10px;
   font-family: 'Inter', sans-serif;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
   color: #6B7280;
   text-decoration: none;
@@ -67,7 +75,7 @@ body.dh-has-bottom-nav {
 }
 
 .dh-bottom-nav__item .material-symbols-outlined {
-  font-size: 22px;
+  font-size: 20px;
 }
 
 .dh-bottom-nav__item.is-active {
@@ -82,7 +90,7 @@ body.dh-has-bottom-nav {
 }
 
 .dh-bottom-nav__item.is-primary .material-symbols-outlined {
-  font-size: 28px;
+  font-size: 25px;
 }
 
 /* Banner Install PWA */
