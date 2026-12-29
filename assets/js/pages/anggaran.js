@@ -12,12 +12,27 @@
 
     const monthYear = new Date().toISOString().slice(0, 7);
 
+    function renderBudget(data) {
+      const limitEl = document.querySelector('[data-budget-limit]');
+      const usedEl = document.querySelector('[data-budget-used]');
+      const remEl = document.querySelector('[data-budget-remaining]');
+      const pctEl = document.querySelector('[data-budget-percent]');
+      const shortEl = document.querySelector('[data-budget-used-short]');
+
+      if (limitEl) limitEl.textContent = window.DompetApi.formatRupiah(data.limitAmount || 0);
+      if (usedEl) usedEl.textContent = window.DompetApi.formatRupiah(data.usedAmount || 0) + ' terpakai';
+      if (remEl) remEl.textContent = window.DompetApi.formatRupiah(data.remainingAmount || 0) + ' tersisa';
+      if (pctEl) pctEl.textContent = (data.usedPercent || 0) + '% terpakai';
+      if (shortEl) shortEl.textContent = window.DompetApi.formatRupiah(data.usedAmount || 0);
+      if (budgetInput && data.limitAmount !== undefined) {
+        budgetInput.value = String(data.limitAmount);
+      }
+    }
+
     async function loadBudget() {
       try {
         const data = await window.DompetApi.call('getBudget', { monthYear: monthYear });
-        if (budgetInput && data.limitAmount) {
-          budgetInput.value = String(data.limitAmount);
-        }
+        renderBudget(data);
       } catch (err) {
         window.DompetUI.toast(err.message || 'Gagal memuat anggaran.', 'error');
       }
@@ -31,7 +46,8 @@
           return;
         }
         try {
-          await window.DompetApi.call('updateBudget', { monthYear: monthYear, limit_amount: val });
+          const updated = await window.DompetApi.call('updateBudget', { monthYear: monthYear, limit_amount: val });
+          renderBudget(updated);
           window.DompetUI.toast('Anggaran bulanan diperbarui!', 'success');
         } catch (err) {
           window.DompetUI.toast(err.message || 'Gagal menyimpan anggaran.', 'error');
