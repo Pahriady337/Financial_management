@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Transaksi — Financial management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="bg-emerald-deep text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-emerald-deep flex flex-col justify-end relative">
+
+    <!-- Subtle background context cue at top -->
+    <div class="px-page-x pt-2xl pb-lg flex items-center justify-between text-light-on-primary">
+      <span data-design-text-token="label-md" class="font-label text-label-md">Financial management • Catat Cepat</span>
+      
+    </div>
+
+    <!-- Slide-up Bottom Sheet Modal -->
+    <section role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="bg-light-surface rounded-t-2xl px-page-x pt-md pb-2xl shadow-xl flex flex-col gap-xl">
+      <!-- Drag Handle -->
+      <div class="flex justify-center">
+        <span class="w-10 h-1 rounded-full bg-light-outline-variant" aria-hidden="true"></span>
+      </div>
+
+      <!-- Sheet Header -->
+      <header class="flex items-center justify-between gap-md">
+        <h1 id="sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Tambah Transaksi</h1>
+        <a href="beranda.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Tutup modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </a>
+      </header>
+
+      <form id="tx-form" action="riwayat.html" class="flex flex-col gap-lg">
+
+        <!-- Jenis (Segmented Pill Tabs) -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Jenis Transaksi</span>
+          <div role="tablist" aria-label="Jenis Transaksi" class="grid grid-cols-2 gap-sm p-xs rounded-full bg-light-surface-container">
+            <button type="button" role="tab" id="type-expense" aria-selected="true" class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded-full bg-light-primary text-light-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Pengeluaran</span>
+            </button>
+            <button type="button" role="tab" id="type-income" aria-selected="false" class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded-full text-light-on-surface hover:text-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Pemasukan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Nominal Rp -->
+        <div class="flex flex-col gap-sm">
+          <label for="nominal-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Nominal (Rp)</label>
+          <div class="relative flex items-center rounded-lg border border-light-outline-variant bg-light-surface-container-low px-lg py-md focus-within:border-light-primary focus-within:bg-light-surface focus-within:ring-2 focus-within:ring-light-primary/20">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface-variant mr-sm">Rp</span>
+            <input id="nominal-input" type="text" inputmode="numeric" value="125.000" class="w-full border-0 bg-transparent p-0 font-headline text-headline-lg text-light-on-surface tabular-nums focus:ring-0 focus:outline-none">
+          </div>
+          <!-- Quick Amount Chips -->
+          <div class="flex items-center gap-sm">
+            <button type="button" data-amount="25.000" class="quick-amt px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container hover:bg-soft-mint">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Rp 25rb</span>
+            </button>
+            <button type="button" data-amount="50.000" class="quick-amt px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container hover:bg-soft-mint">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Rp 50rb</span>
+            </button>
+            <button type="button" data-amount="100.000" class="quick-amt px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container hover:bg-soft-mint">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Rp 100rb</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tanggal -->
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Tanggal</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-lg text-light-on-surface-variant pointer-events-none flex items-center">
+              <span class="material-symbols-outlined text-title-lg">calendar_today</span>
+            </span>
+            <input id="date-input" type="text" value="Hari Ini, 29 Des 2026" readonly class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low pl-3xl pr-lg py-md text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Kategori -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kategori</span>
+          <div id="category-grid" class="grid grid-cols-3 gap-sm">
+            <button type="button" data-category="Makanan" aria-pressed="true" class="cat-btn flex items-center gap-sm p-sm rounded-md border-2 border-light-primary bg-light-primary-container/50">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-cat-food-bg text-cat-food-fg shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">restaurant</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Makanan</span>
+            </button>
+
+            <button type="button" data-category="Transport" aria-pressed="false" class="cat-btn flex items-center gap-sm p-sm rounded-md border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-cat-transport-bg text-cat-transport-fg shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">directions_car</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Transport</span>
+            </button>
+
+            <button type="button" data-category="Belanja" aria-pressed="false" class="cat-btn flex items-center gap-sm p-sm rounded-md border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-cat-shopping-bg text-cat-shopping-fg shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Belanja</span>
+            </button>
+
+            <button type="button" data-category="Tagihan" aria-pressed="false" class="cat-btn flex items-center gap-sm p-sm rounded-md border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-cat-bills-bg text-cat-bills-fg shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">bolt</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Tagihan</span>
+            </button>
+
+            <button type="button" data-category="Kesehatan" aria-pressed="false" class="cat-btn flex items-center gap-sm p-sm rounded-md border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-cat-health-bg text-cat-health-fg shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">medication</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kesehatan</span>
+            </button>
+
+            <button type="button" data-category="Hiburan" aria-pressed="false" class="cat-btn flex items-center gap-sm p-sm rounded-md border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-cat-entertainment-bg text-cat-entertainment-fg shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">movie</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Hiburan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Catatan / Barang (No photo upload) -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Catatan / Barang</span>
+          <input id="note-input" type="text" placeholder="Contoh: Makan siang nasi padang" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-lg py-md text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:bg-light-surface focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </label>
+
+        <!-- Primary CTA -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-sm px-2xl py-lg rounded-full bg-light-primary text-light-on-primary shadow-md hover:bg-emerald-deep active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Simpan Transaksi</span>
+        </button>
+
+      </form>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'financial_management_state_v1';
+      var currentType = 'expense';
+      var currentCategory = 'Makanan';
+
+      var typeExp = document.getElementById('type-expense');
+      var typeInc = document.getElementById('type-income');
+      function setType(type) {
+        currentType = type === 'income' ? 'income' : 'expense';
+        var activeBtn = currentType === 'income' ? typeInc : typeExp;
+        [typeExp, typeInc].forEach(function (b) {
+          if (!b) return;
+          var act = b === activeBtn;
+          b.setAttribute('aria-selected', act ? 'true' : 'false');
+          b.className = act
+            ? 'inline-flex items-center justify-center gap-xs px-lg py-sm rounded-full bg-light-primary text-light-on-primary shadow-sm'
+            : 'inline-flex items-center justify-center gap-xs px-lg py-sm rounded-full text-light-on-surface hover:text-light-primary';
+        });
+      }
+
+      if (typeExp && typeInc) {
+        typeExp.addEventListener('click', function () { setType('expense'); });
+        typeInc.addEventListener('click', function () { setType('income'); });
+      }
+
+      // Check URL query param ?type=income or ?type=expense
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qType = params.get('type');
+        if (qType === 'income' || qType === 'expense') {
+          setType(qType);
+        }
+      } catch (e) {}
+
+      var nominalInput = document.getElementById('nominal-input');
+      function formatDigits(val) {
+        var digits = String(val || '').replace(/\D/g, '');
+        if (!digits) return '';
+        return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+      if (nominalInput) {
+        nominalInput.addEventListener('input', function () {
+          nominalInput.value = formatDigits(nominalInput.value);
+        });
+      }
+
+      document.querySelectorAll('.quick-amt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (nominalInput) nominalInput.value = btn.getAttribute('data-amount');
+        });
+      });
+
+      var catBtns = document.querySelectorAll('.cat-btn');
+      catBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentCategory = btn.getAttribute('data-category') || 'Makanan';
+          catBtns.forEach(function (b) {
+            var act = b === btn;
+            b.setAttribute('aria-pressed', act ? 'true' : 'false');
+            b.className = act
+              ? 'cat-btn flex items-center gap-sm p-sm rounded-md border-2 border-light-primary bg-light-primary-container/50'
+              : 'cat-btn flex items-center gap-sm p-sm rounded-md border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low';
+          });
+        });
+      });
+
+      var form = document.getElementById('tx-form');
+      var noteInput = document.getElementById('note-input');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          var rawAmt = nominalInput ? nominalInput.value.replace(/\D/g, '') : '0';
+          var amount = parseInt(rawAmt, 10);
+          if (!amount || amount <= 0) {
+            e.preventDefault();
+            if (nominalInput) nominalInput.focus();
+            return;
+          }
+          var noteVal = noteInput && noteInput.value.trim() ? noteInput.value.trim() : (currentType === 'income' ? 'Pemasukan Tambahan' : currentCategory);
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            var state = raw ? JSON.parse(raw) : { budget: 6000000, addedTransactions: [] };
+            if (!Array.isArray(state.addedTransactions)) state.addedTransactions = [];
+            state.addedTransactions.unshift({
+              id: Date.now(),
+              type: currentType,
+              amount: amount,
+              category: currentType === 'income' ? 'Pemasukan' : currentCategory,
+              note: noteVal,
+              group: 'Hari Ini',
+              dateLabel: 'Hari Ini, Baru saja'
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (err) {}
+        });
+      }
+    })();
+  </script>
+
+
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/components/ui.js"></script>
+  <script src="assets/js/pages/tambah-transaksi.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.DompetAuth) window.DompetAuth.requireAuth();
+    });
+  </script>
+</body></html>

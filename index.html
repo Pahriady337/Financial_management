@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial management</title>
+  <script src="assets/js/config.js"></script>
+  <script>
+    (function () {
+      var keys = (window.DOMPET_HIJAU_CONFIG && window.DOMPET_HIJAU_CONFIG.STORAGE_KEYS) || {};
+      var token = localStorage.getItem(keys.TOKEN || 'dh_session_token');
+      window.location.replace(token ? 'beranda.html' : 'masuk.html');
+    })();
+  </script>
+</head>
+<body>
+  <p style="font-family: sans-serif; text-align: center; margin-top: 40px;">Mengalihkan ke Financial management...</p>
+</body>
+</html>
